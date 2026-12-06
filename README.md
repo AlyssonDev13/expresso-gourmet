@@ -5,7 +5,10 @@ Cardápio digital mobile-first e painel de operação da lanchonete Expresso Gou
 ## Aplicação
 
 - `index.html`: entrada principal do site estático servido pela Vercel.
-- `presentation/index.html`: mesmo arquivo de aplicação, mantido para preservar o endereço anterior de apresentação.
+- `presentation/index.html` e `public/presentation/index.html`: cópias idênticas, mantidas para preservar o endereço anterior de apresentação.
+- `assets/`: logotipos, ícones, imagem de compartilhamento, fontes e as fotos (uma por arquivo `.webp`).
+- `robots.txt` e `sitemap.xml`: informações para buscadores. A página também publica os dados do negócio (nome, endereço, telefone e Instagram).
+- `docs/redesign-natal.md`: guia do desenho atual, das fotos e da campanha de Natal.
 - `supabase/functions/pickup-order/index.ts`: endpoint de checkout real, com validação do servidor, idempotência, limite de requisições e confirmação de preços/disponibilidade no banco.
 - `supabase/functions/staff-admin/index.ts`: endpoint de convites, com validação da proprietária ativa. O botão de convite no painel está temporariamente pausado até validar o fluxo de definição da primeira senha; contas já cadastradas continuam gerenciáveis.
 - A fila da equipe recebe eventos PostgreSQL Realtime apenas após o login; a consulta periódica funciona como recuperação se o socket ou o CDN falhar.
@@ -14,6 +17,8 @@ Cardápio digital mobile-first e painel de operação da lanchonete Expresso Gou
 Não existe mais um caminho de checkout que crie vendas fictícias. A aplicação não inclui produtos de amostra nem gráficos preenchidos com números inventados. Se o banco não responder, o cardápio mostra o erro e não simula um pedido.
 
 ## Fluxo do cliente
+
+Nesta versão do redesign a página de pedido está desativada: a sacola envia o pedido direto ao WhatsApp da loja e nada é gravado no banco. Os passos abaixo descrevem o fluxo com registro, que o código ainda contém, sem acesso pela página (ver `docs/redesign-natal.md`).
 
 1. O navegador carrega os produtos e configurações publicadas em `expresso_public_catalog`.
 2. A sacola mantém somente a seleção local até o cliente enviar o formulário.
@@ -54,6 +59,7 @@ As migrações novas preservam o estado JSONB legado como arquivo de recuperaç�
 8. `20261018170000_harden_order_transitions_and_admin_reads.sql` — centraliza o avanço/cancelamento de pedidos em uma RPC, restringe mutações diretas e libera as leituras administrativas com RLS.
 9. `20261018171000_fix_authenticated_category_reads.sql` — corrige a leitura de categorias usada pelo formulário de produtos.
 10. `20261018172000_explicit_rate_limit_denial_and_legacy_indexes.sql` — explicita a negação de acesso de navegador ao limitador de pedidos e adiciona índices para duas chaves estrangeiras legadas.
+11. `20261205000000_campaign_admin.sql` — função para a proprietária editar a campanha de Natal pelo painel. **Ainda não aplicada.**
 
 ### Estado conferido após a migração
 
@@ -73,6 +79,8 @@ Antes de anunciar a operação em produção, ainda é necessário fazer uma com
 
 ## Segurança e publicação
 
+- **Conferir antes de publicar:** com o preset "Other", a Vercel serve a pasta `public/` quando ela existe (https://vercel.com/docs/builds/configure-a-build). A página inicial, `assets/`, `robots.txt` e `sitemap.xml` estão na raiz do repositório. Confirme a pasta publicada nas configurações do projeto e teste em um preview.
+- O endereço `https://expresso-gourmet.vercel.app/` está escrito em `index.html` (canônico, compartilhamento e dados do negócio), `robots.txt` e `sitemap.xml`. Com domínio próprio, troque em todos.
 - A chave publicável do Supabase pode aparecer no frontend; a proteção depende das políticas RLS e das funções validadas.
 - A auditoria do Supabase sinalizou a proteção contra senhas vazadas desabilitada. Ative-a em Auth → Password Security para rejeitar senhas conhecidas em vazamentos: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection.
 - Nunca coloque `service_role` nem chaves secretas em `index.html`, `.env.example` ou GitHub. As Edge Functions usam o segredo de servidor no ambiente do Supabase.

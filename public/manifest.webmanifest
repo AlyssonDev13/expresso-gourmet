@@ -5,10 +5,11 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#fbf8f1",
-  "theme_color": "#173c32",
+  "background_color": "#FFF8F5",
+  "theme_color": "#402722",
   "lang": "pt-BR",
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/assets/brand/favicon/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/brand/favicon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
