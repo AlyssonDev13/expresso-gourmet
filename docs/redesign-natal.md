@@ -87,3 +87,11 @@ não no banco.
 ## Publicação na Vercel
 
 O `vercel.json` copia só os arquivos do site (`index.html`, `assets/`, `public/`, `robots.txt`, `sitemap.xml`, `apresentacao.html`) para `dist/` e publica essa pasta. Sem isso, a Vercel serve apenas `public/` quando ela existe e a página inicial dá 404. Também evita publicar `supabase/`, `docs/` e `scripts/`. Para testar localmente: rode o `buildCommand` do `vercel.json` e abra `dist/index.html`.
+
+## Cardápio embutido (quando o servidor não responde)
+
+O `index.html` leva a lista de preços da lanchonete (`EG_CATALOGO_LOCAL`, 81 produtos). O site tenta primeiro o catálogo do Supabase; se o servidor não responde, o cardápio embutido assume, os pedidos seguem pelo WhatsApp e nada fica salvo no banco. Se o Supabase voltar a responder com catálogo, o site passa a usar o do servidor sozinho.
+
+Em 06/12/2026 o endereço do banco usado por este site (`lmiyjmbedygqeyuzyznm.supabase.co`) deixou de existir (o DNS responde "domínio inexistente"), e o cardápio aparecia como "Catálogo indisponível". Para usar o banco de novo, é preciso um projeto do Supabase com as migrações de `supabase/` aplicadas, trocar `SB_URL` e `KEY` no `index.html` e publicar o catálogo.
+
+Nomes que se repetem em categorias diferentes (Normal, Com queijo, Com frango...) aparecem com a categoria na frente ("Tapioca com queijo"), para o pedido no WhatsApp não ficar ambíguo.
