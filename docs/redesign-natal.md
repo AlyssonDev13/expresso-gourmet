@@ -83,3 +83,7 @@ Depois da migração, a proprietária edita tudo em Equipe > Campanha de Natal.
 
 Os preços das travessas e a lista de sobremesas sob encomenda estão escritos no código (`EG_TRAVESSAS`, `EG_DOCES`),
 não no banco.
+
+## Publicação na Vercel
+
+O `vercel.json` copia só os arquivos do site (`index.html`, `assets/`, `public/`, `robots.txt`, `sitemap.xml`, `apresentacao.html`) para `dist/` e publica essa pasta. Sem isso, a Vercel serve apenas `public/` quando ela existe e a página inicial dá 404. Também evita publicar `supabase/`, `docs/` e `scripts/`. Para testar localmente: rode o `buildCommand` do `vercel.json` e abra `dist/index.html`.
